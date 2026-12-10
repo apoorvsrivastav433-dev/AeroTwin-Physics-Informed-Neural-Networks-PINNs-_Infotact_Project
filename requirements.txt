@@ -1,3 +1,69 @@
 torch>=2.1.0
 numpy>=1.24.0
 pyyaml>=6.0
+
+# ==============================================================================
+# AeroTwin: Physics-Informed Neural Networks (PINNs) — Dependency Specification
+# ==============================================================================
+# Description : Python package requirements for 2D steady incompressible
+#               Navier-Stokes Physics-Informed Neural Network surrogate modeling.
+# Python      : Requires Python >= 3.10 (Tested on Python 3.10, 3.11, and 3.12)
+#
+# Installation:
+#   1. Create & activate a virtual environment:
+#        python -m venv .venv
+#        source .venv/bin/activate        # Linux / macOS
+#        .venv\Scripts\activate           # Windows
+#   2. Install dependencies:
+#        pip install --upgrade pip
+#        pip install -r requirements.txt
+#
+# GPU / CUDA Acceleration (Optional):
+#   By default, `pip install torch` installs the standard build. For specific
+#   NVIDIA CUDA versions (e.g., CUDA 12.1 or 12.4), install PyTorch first from:
+#   https://pytorch.org/get-started/locally/
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Core Deep Learning & Automatic Differentiation
+# ------------------------------------------------------------------------------
+# Used in: model/pinn_net.py, physics/navier_stokes_2d.py, train/train_pinn.py
+# Provides:
+#   - Neural network layers (nn.Linear, nn.Tanh) and Xavier initialization
+#   - Higher-order spatial derivatives (u_x, u_y, u_xx, u_yy, v_x, v_y, v_xx,
+#     v_yy, p_x, p_y) via torch.autograd.grad(..., create_graph=True)
+#   - Adam optimizer and model checkpoint serialization (.pt)
+torch>=2.1.0,<3.0.0
+
+# ------------------------------------------------------------------------------
+# 2. Numerical Computing & Array Operations
+# ------------------------------------------------------------------------------
+# Used in: data/analytical_flow.py, data/generate_datasets.py,
+#          evaluate/evaluate_model.py
+# Provides:
+#   - Analytical 2D velocity (u, v) and pressure (p) field evaluation
+#   - Reproducible random sampling (np.random.default_rng) for sensors & PDE
+#     collocation points
+#   - Structured meshgrid generation, RMSE metric computation, and .npz export
+numpy>=1.24.0,<2.0.0
+
+# ------------------------------------------------------------------------------
+# 3. Configuration & Hyperparameter Management
+# ------------------------------------------------------------------------------
+# Used in: run_pipeline.py, config/twin_config.yaml
+# Provides:
+#   - Safe YAML parsing (yaml.safe_load) for domain geometry, kinematic
+#     viscosity (nu), network depth/width, loss weights, and learning rate
+PyYAML>=6.0,<7.0
+
+# ------------------------------------------------------------------------------
+# 4. Optional: Visualization & Post-Processing (Uncomment to enable)
+# ------------------------------------------------------------------------------
+# matplotlib>=3.7.0,<4.0.0   # Contour plots of predicted u, v, p & error fields
+# scipy>=1.10.0,<2.0.0       # Latin Hypercube Sampling (scipy.stats.qmc) & L-BFGS
+
+# ------------------------------------------------------------------------------
+# 5. Optional: Development, Testing & Code Quality (Uncomment to enable)
+# ------------------------------------------------------------------------------
+# pytest>=7.4.0,<9.0.0       # Unit tests for PDE residuals & tensor shapes
+# ruff>=0.4.0                # Fast Python linter and code formatter
